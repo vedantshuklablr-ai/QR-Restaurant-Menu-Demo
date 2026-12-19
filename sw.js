@@ -1,4 +1,4 @@
-const CACHE='bistro-shell-v2';
+const CACHE='bistro-shell-v3';
 const SHELL=['./','./index.html','./style.css','./app.js','./menu.json','./vendor/qrcode.js','./fonts/inter.woff2','./fonts/playfair.woff2'];
 const PHOTOS=['s1','s2','s3','m1','m2','m3','m4','d1','d2','b1','b2','b3','t1','t2','t3'].map(id=>'./images/'+id+'.webp');
 self.addEventListener('install',e=>e.waitUntil((async()=>{
