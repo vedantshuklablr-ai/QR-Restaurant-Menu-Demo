@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14362B">
+<title>The Bistro & Grill | Menu</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<header class="top">
+  <a class="brand" href="#" aria-label="The Bistro and Grill home">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor"/><path d="M15 11v9q0 3 3 4v10m-6-23v8q0 4 3 5m0-13v9m12-9q-5 5-5 14h5v9m0-23v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>The Bistro <i>&</i> Grill<small>FRESH · LOCAL · SEASONAL</small></span>
+  </a>
+  <button id="tableButton" class="table-pill" type="button">Select Table</button>
+</header>
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy"><p class="eyebrow">THE BISTRO & GRILL</p><h1 id="heroTitle">A taste of the season.</h1><p>Fresh plates, thoughtful pairings, and daily favorites. Explore our menu at your table.</p><a href="#menu" class="hero-link">Explore the menu <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  </section>
+  <div id="menu" class="menu-wrap">
+    <div class="section-intro"><div><p class="eyebrow">OUR KITCHEN</p><h2>À la carte</h2></div><span class="season-mark" aria-hidden="true">✳</span></div>
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="sr">Search menu</span><input id="search" type="search" placeholder="Search dishes or ingredients"></label>
+      <div id="filters" class="filters" aria-label="Dietary filters"></div>
+    </div>
+    <nav id="categories" class="categories" aria-label="Menu categories"></nav>
+    <div id="results" aria-live="polite"></div>
+  </div>
+  <footer class="footer">
+    <h2>Guest information</h2>
+    <div class="wifi"><div><strong>FREE WI-FI: Bistro_Guest</strong><br><span>PASSWORD: enjoyourfood</span></div><div class="copy-actions"><button data-copy="Bistro_Guest">Copy Wi-Fi</button><button data-copy="enjoyourfood">Copy password</button></div></div>
+    <p id="hours"></p><p id="location"></p>
+    <p>Food is prepared in a shared kitchen. Please speak to your server about allergies before ordering.</p>
+    <div class="drawer-actions"><button class="secondary" data-request="server">Call Server</button><button class="secondary" data-request="bill">Request Bill</button></div>
+  </footer>
+</main>
+<div id="bagBar" class="bag-bar" hidden><span id="bagCount"></span><button id="openBag">View order <span aria-hidden="true">→</span></button></div>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="drawer-head"><h2 id="drawerTitle"></h2><button id="closeDrawer" aria-label="Close dialog">×</button></div><div id="drawerBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

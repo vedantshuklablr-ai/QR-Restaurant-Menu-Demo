@@ -1,0 +1,11 @@
+{
+  "name": "bistro-grill",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "poster": "node poster.js",
+    "test": "node test.js",
+    "build": "node build.js"
+  }
+}

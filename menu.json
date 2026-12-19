@@ -1,0 +1,409 @@
+{
+  "currency": "USD",
+  "taxRate": 0.08,
+  "serviceRate": 0,
+  "hours": "Tue–Sun · 11:30 AM–10:00 PM",
+  "locationUrl": "",
+  "locationLabel": "Find us",
+  "categories": [
+    "Starters",
+    "Mains",
+    "Daily Specials",
+    "Drinks",
+    "Desserts"
+  ],
+  "items": [
+    {
+      "id": "s1",
+      "category": "Starters",
+      "name": "Burrata & Heirloom Tomato",
+      "description": "Creamy burrata, ripe tomatoes, basil and aged balsamic.",
+      "price": 14,
+      "tags": [
+        "Vegetarian",
+        "Gluten-Free"
+      ],
+      "allergens": [
+        "Milk"
+      ],
+      "image": "",
+      "art": "tomato",
+      "modifiers": []
+    },
+    {
+      "id": "s2",
+      "category": "Starters",
+      "name": "Roasted Pumpkin Soup",
+      "description": "Slow-roasted pumpkin, coconut cream and toasted seeds.",
+      "price": 10,
+      "tags": [
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "allergens": [
+        "Coconut"
+      ],
+      "image": "",
+      "art": "soup",
+      "modifiers": []
+    },
+    {
+      "id": "s3",
+      "category": "Starters",
+      "name": "Crispy Calamari",
+      "description": "Golden calamari with lemon and herb aioli.",
+      "price": 16,
+      "tags": [],
+      "allergens": [
+        "Molluscs",
+        "Wheat",
+        "Egg"
+      ],
+      "image": "",
+      "art": "crispy",
+      "modifiers": []
+    },
+    {
+      "id": "m1",
+      "category": "Mains",
+      "name": "Bistro Steak Frites",
+      "description": "Grilled steak, golden fries and shallot butter.",
+      "price": 32,
+      "tags": [
+        "Gluten-Free",
+        "Chef's Pick"
+      ],
+      "allergens": [
+        "Milk"
+      ],
+      "image": "",
+      "art": "steak",
+      "modifiers": [
+        {
+          "id": "side",
+          "name": "Side",
+          "required": true,
+          "options": [
+            {
+              "name": "Seasonal greens",
+              "price": 0
+            },
+            {
+              "name": "Fries",
+              "price": 2
+            }
+          ]
+        },
+        {
+          "id": "extra",
+          "name": "Add-on",
+          "required": false,
+          "options": [
+            {
+              "name": "None",
+              "price": 0
+            },
+            {
+              "name": "Herb dressing",
+              "price": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "category": "Mains",
+      "name": "Lemon Herb Chicken",
+      "description": "Grilled chicken breast, greens and lemon jus.",
+      "price": 24,
+      "tags": [
+        "Gluten-Free"
+      ],
+      "allergens": [],
+      "image": "",
+      "art": "chicken",
+      "modifiers": [
+        {
+          "id": "side",
+          "name": "Side",
+          "required": true,
+          "options": [
+            {
+              "name": "Seasonal greens",
+              "price": 0
+            },
+            {
+              "name": "Fries",
+              "price": 2
+            }
+          ]
+        },
+        {
+          "id": "extra",
+          "name": "Add-on",
+          "required": false,
+          "options": [
+            {
+              "name": "None",
+              "price": 0
+            },
+            {
+              "name": "Herb dressing",
+              "price": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "category": "Mains",
+      "name": "Wild Mushroom Risotto",
+      "description": "Arborio rice, woodland mushrooms and Parmesan.",
+      "price": 23,
+      "tags": [
+        "Vegetarian",
+        "Gluten-Free"
+      ],
+      "allergens": [
+        "Milk"
+      ],
+      "image": "",
+      "art": "risotto",
+      "modifiers": [
+        {
+          "id": "side",
+          "name": "Side",
+          "required": true,
+          "options": [
+            {
+              "name": "Seasonal greens",
+              "price": 0
+            },
+            {
+              "name": "Fries",
+              "price": 2
+            }
+          ]
+        },
+        {
+          "id": "extra",
+          "name": "Add-on",
+          "required": false,
+          "options": [
+            {
+              "name": "None",
+              "price": 0
+            },
+            {
+              "name": "Herb dressing",
+              "price": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "category": "Mains",
+      "name": "Garden Harvest Bowl",
+      "description": "Quinoa, roasted vegetables, chickpeas and tahini.",
+      "price": 19,
+      "tags": [
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "allergens": [
+        "Sesame"
+      ],
+      "image": "",
+      "art": "bowl",
+      "modifiers": [
+        {
+          "id": "side",
+          "name": "Side",
+          "required": true,
+          "options": [
+            {
+              "name": "Seasonal greens",
+              "price": 0
+            },
+            {
+              "name": "Fries",
+              "price": 2
+            }
+          ]
+        },
+        {
+          "id": "extra",
+          "name": "Add-on",
+          "required": false,
+          "options": [
+            {
+              "name": "None",
+              "price": 0
+            },
+            {
+              "name": "Herb dressing",
+              "price": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "category": "Daily Specials",
+      "name": "Market Fish of the Day",
+      "description": "Pan-seared market fish, seasonal greens and citrus butter.",
+      "price": 29,
+      "tags": [
+        "Gluten-Free",
+        "Chef's Pick"
+      ],
+      "allergens": [
+        "Fish",
+        "Milk"
+      ],
+      "image": "",
+      "art": "fish",
+      "modifiers": []
+    },
+    {
+      "id": "d2",
+      "category": "Daily Specials",
+      "name": "Chilli Garden Pasta",
+      "description": "Rigatoni, tomato, chilli, olives and fresh herbs.",
+      "price": 21,
+      "tags": [
+        "Vegan",
+        "Spicy"
+      ],
+      "allergens": [
+        "Wheat"
+      ],
+      "image": "",
+      "art": "tomato",
+      "modifiers": [
+        {
+          "id": "heat",
+          "name": "Spice level",
+          "required": true,
+          "options": [
+            {
+              "name": "Mild",
+              "price": 0
+            },
+            {
+              "name": "Medium",
+              "price": 0
+            },
+            {
+              "name": "Hot",
+              "price": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "category": "Drinks",
+      "name": "Citrus Garden Fizz",
+      "description": "Lemon, mint, sparkling water and a hint of elderflower.",
+      "price": 7,
+      "tags": [
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "allergens": [],
+      "image": "",
+      "art": "drink",
+      "modifiers": []
+    },
+    {
+      "id": "b2",
+      "category": "Drinks",
+      "name": "House Iced Tea",
+      "description": "Black tea, peach and fresh lemon over ice.",
+      "price": 6,
+      "tags": [
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "allergens": [],
+      "image": "",
+      "art": "drink",
+      "modifiers": []
+    },
+    {
+      "id": "b3",
+      "category": "Drinks",
+      "name": "Flat White",
+      "description": "Double espresso with silky steamed milk.",
+      "price": 5,
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": [
+        "Milk"
+      ],
+      "image": "",
+      "art": "coffee",
+      "modifiers": []
+    },
+    {
+      "id": "t1",
+      "category": "Desserts",
+      "name": "Vanilla Bean Cheesecake",
+      "description": "Baked vanilla cheesecake with berry compote.",
+      "price": 12,
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": [
+        "Milk",
+        "Egg",
+        "Wheat"
+      ],
+      "image": "",
+      "art": "cake",
+      "modifiers": []
+    },
+    {
+      "id": "t2",
+      "category": "Desserts",
+      "name": "Dark Chocolate Mousse",
+      "description": "Rich dark chocolate mousse with seasonal berries.",
+      "price": 11,
+      "tags": [
+        "Vegetarian",
+        "Gluten-Free"
+      ],
+      "allergens": [
+        "Milk",
+        "Egg",
+        "Soy"
+      ],
+      "image": "",
+      "art": "dessert",
+      "modifiers": []
+    },
+    {
+      "id": "t3",
+      "category": "Desserts",
+      "name": "Seasonal Fruit Plate",
+      "description": "Freshly sliced seasonal fruit and mint.",
+      "price": 9,
+      "tags": [
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "allergens": [],
+      "image": "",
+      "art": "bowl",
+      "modifiers": []
+    }
+  ]
+}
