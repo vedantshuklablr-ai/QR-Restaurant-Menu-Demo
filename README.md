@@ -1,62 +1,61 @@
 # The Bistro & Grill
 
-A dependency-free static menu and A4 vector poster generator. Node.js 18 or newer is needed for local serving, tests, and poster generation. The deployed menu uses plain HTML, CSS, JavaScript, and JSON.
+An editorial, responsive restaurant menu with a client-generated table QR experience.
+
+## Live site
+
+[Open the menu and QR welcome screen](https://bistro-menu-deploy.vercel.app/)
+
+[Open Table 01 directly](https://bistro-menu-deploy.vercel.app/?table=01)
+
+On a laptop or landscape tablet, the home page opens the QR welcome screen. Select a table to update the code, download a print-ready SVG or high-resolution PNG, or browse directly. A URL with `?table=01` opens the menu immediately on any device. The QR button in the menu header opens the share screen. Phone visitors without a table parameter browse the menu directly.
 
 ## Run locally
 
-```powershell
+Node.js 18 or newer is required for the local server and build.
+
+```sh
+npm ci
 npm start
 ```
 
-Open http://localhost:8080/?table=01 in a browser. For browse-only mode, open http://localhost:8080/. Set PORT to change the local port. Opening index.html directly does not support JSON fetching or the service worker.
+Open http://localhost:8080/ or http://localhost:8080/?table=01.
 
-## Deploy
+```sh
+npm test
+npm run build
+```
 
-For Vercel, import this repository. The included vercel.json runs npm run build and publishes dist/. For other hosts, run npm run build and publish dist/. The static files are index.html, style.css, app.js, menu.json, and sw.js. On Vercel or Netlify, use the project root as the output directory with no build command. On GitHub Pages, publish these files from the selected branch and folder. Relative asset paths also support a project subdirectory. No runtime packages or external image services are required.
-
-Check the deployed URL with and without ?table=01. Service workers and clipboard access require a secure context, with localhost allowed for development. The first visit needs a connection. After the service worker installs, the app shell is available offline. The last fetched menu is also stored in localStorage and displayed immediately on subsequent visits. If storage is unavailable, the app still works online. When a menu changes while an order is open, the new data is used on the next page load.
+The build writes the static site to `dist/`. Vercel uses the included `vercel.json` to run the build and publish that directory. Netlify can use `npm run build` with `dist` as the publish directory. For GitHub Pages, publish the contents of `dist` to the selected Pages source. Relative paths support project subdirectories.
 
 ## Edit the menu
 
-Edit menu.json. Categories are listed in display order. Each item has a unique id, category, name, description, price, tags, allergens, image, art, and modifiers. Prices are in the configured currency. Set taxRate and serviceRate to decimal estimates appropriate for the venue. Required modifiers have a preselected first option. Modifier prices are added per item. Use a relative image path or HTTPS image URL in image, or leave it blank for the built-in illustration. Images load lazily and fall back to an illustration if loading fails. Add any local image files to the deployed site and to the service worker FILES list for offline use.
+All dishes, prices, categories, dietary tags, allergens, image paths, and modifiers live in `menu.json`. Add a unique item ID, use one of the five categories, and put local photos in `images/`. Modifier options have a name and an additional price. The first option is selected by default. Update `taxRate` and `serviceRate` with decimal estimates.
 
-The dishes, prices, tax rate and hours are illustrative. Have the restaurant verify recipes, dietary claims, allergens, pricing, hours and applicable charges before publishing. Set locationUrl to the restaurant's real map link. The default opens a name search. Set locationLabel to the preferred link text.
+The menu, prices, hours, dietary claims and allergens are illustrative. Verify them with the restaurant before use. Replace the Google Maps search link with the venue's exact location URL when available.
 
-## Generate table posters
+## Ordering
 
-Replace the example domain with the deployed HTTPS menu URL.
+Guests can customize dishes, add kitchen notes, edit quantities and review estimated totals. On desktop the ticket stays visible beside the menu. Smaller screens use a bottom order bar and a dialog. Place Order, Call Server and Request Bill create a full-screen slip for staff verification. No request is transmitted to a point-of-sale system. Connect a restaurant backend before offering electronic order submission.
 
-```powershell
-node poster.js --base https://yourdomain.com/ --table 01
-node poster.js --base https://yourdomain.com/ --table 02
+## QR and printing
+
+The browser generates a real Level H QR code from the current page URL and selected table number. Exports retain a four-module cream quiet zone and use forest-green modules. SVG is recommended for print. Test a physical proof at the intended size before distributing table tents.
+
+The legacy A4 poster generator remains available:
+
+```sh
+node poster.js --base https://bistro-menu-deploy.vercel.app/ --table 02
 ```
 
-For a batch:
+The included Table 01 poster points to the live deployment. Regenerate it if the deployment URL changes.
 
-```powershell
-1..20 | ForEach-Object {
-  node poster.js --base https://yourdomain.com/ --table ('{0:D2}' -f $_)
-}
-```
+## Offline and assets
 
-Each run writes posters/table-01.svg and posters/table-01-qr.svg, using the supplied table number. Use --out to choose another output directory. The base can include a path, such as https://yourdomain.com/menu/. Use a clean HTTPS URL without a query or fragment. The complete URL must fit within 58 UTF-8 bytes. The generator preserves leading zeros and appends ?table=01. The checked-in Table 01 poster points to https://bistro-menu-deploy.vercel.app/?table=01. Regenerate it if the deployment URL changes.
+The latest menu is cached in localStorage. After the service worker installs on HTTPS or localhost, the app shell, fonts, QR library and menu photos are available offline. Bump the service-worker cache version when changing bundled assets. The initial visit requires a connection.
 
-## Print production
+Inter and Playfair Display are locally hosted under their respective font licenses. The QR library is included under the MIT license. Food photographs are from Unsplash and are listed in `photo-sources.json`; see https://unsplash.com/license. `fetch-photos.cjs` can refresh the source images.
 
-The poster is A4 portrait, 210 × 297 mm, with vector artwork and a cream background. Print at actual size on A4 with no scaling. Use a printer capable of the chosen margins or trim a larger sheet to A4. The SVG uses system serif and sans-serif fonts. For commercial production, confirm the fonts in the print application and convert text to outlines if required by the printer. Arrange bleed and color conversion with the print shop if needed. The supplied SVG uses RGB colors.
+## Verification
 
-The QR uses Model 2 version 6, error correction H, a uniform 41 × 41 module grid and a four-module cream quiet zone. Gold outlines accent the dark finder centers. The small phone and cutlery badge is centered below the quiet zone so the data grid remains intact. The standalone QR SVG can be placed in another template without cropping its quiet zone.
-
-Print one proof at the intended size and scan it with multiple iOS and Android cameras under normal table lighting. Confirm the URL and table number, then check the final stock and finish for glare. The automated test verifies the encoded bytes and Reed–Solomon parity. It cannot certify a physical print or camera scan.
-
-## Orders and service
-
-The static app keeps the bag in memory for the current page session. Send Order to Table, Call Server and Request Bill show a ticket that guests can present to staff. Show Order Summary to Server opens a full order ticket. No request is transmitted to a point-of-sale system. For electronic delivery, connect these actions to the restaurant's order and service backend before advertising electronic submission.
-
-## Checks
-
-```powershell
-npm test
-```
-
-The tests validate menu data, decode generated QR matrices, check error-correction parity, and exercise table context, filtering and order totals in a DOM harness. Also test the deployed site on real phones, including keyboard and screen-reader navigation, offline reload, and copy buttons.
+`npm test` checks menu data, image paths, QR generation, table routing, filtering and order calculations. Verify the deployed experience on real phones, including scanning printed codes, keyboard navigation and offline reload.
